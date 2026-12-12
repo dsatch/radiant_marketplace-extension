@@ -6,8 +6,9 @@ module RadiantMarketplace
   class OptionLists
     KEYS = %w[categories regions timber_species timber_for_sale buyer_of supplier_of services].freeze
 
-    # Today's lists, unchanged from the Advert model, so a site that
-    # doesn't change them sees no difference.
+    # Today's lists from the Advert model, so a site that doesn't change
+    # them sees no difference. The one change: "logs" in Supplier of is
+    # capitalised, to match the other items.
     DEFAULTS = {
       "categories" => ["Category", ["supplier of", "timber for sale", "buyer of", "services"]],
       "regions" => ["Region", ["Northland", "Auckland", "Waikato", "Bay of Plenty", "Gisborne", "Hawkes Bay",
@@ -24,7 +25,7 @@ module RadiantMarketplace
                                                 "Panelling timber - graded", "Mouldings and architraves - graded",
                                                 "Timber for structural glulam - graded"]],
       "buyer_of" => ["Buyer of", ["Timber", "Logs", "Standing trees", "Firewood"]],
-      "supplier_of" => ["Supplier of", ["Timber", "logs", "Sawmills", "Machinery", "Firewood", "Trees",
+      "supplier_of" => ["Supplier of", ["Timber", "Logs", "Sawmills", "Machinery", "Firewood", "Trees",
                                         "Structural Glulam", "Glue-laminated timber panels", "Outdoor furniture",
                                         "Indoor furniture/cabinet/joinery", "Panelling/sarking", "Benchtops", "Trusses"]],
       "services" => ["Services", ["Logging and harvesting", "Log brokerage", "Log transport", "Timber transport",
@@ -71,6 +72,13 @@ module RadiantMarketplace
 
     # The lists to show in forms and the browse menu.
     def visible = select { |list| !list.empty? }
+
+    # The browse menu's "Supplier of / Buyer of" list: both lists merged,
+    # each item capitalised as the old menu did (Ruby's capitalize, which
+    # also lowercases the rest), and repeats removed.
+    def buyer_or_supplier_of
+      (self[:buyer_of].items + self[:supplier_of].items).map(&:capitalize).uniq
+    end
 
     # A copy with one list's heading or items changed.
     def update(key, heading: self[key].heading, items: self[key].items)

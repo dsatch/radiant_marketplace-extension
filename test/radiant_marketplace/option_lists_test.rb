@@ -18,7 +18,9 @@ class OptionListsTest < Minitest::Test
         "categories" => Advert::CATEGORIES, "regions" => Advert::REGIONS,
         "timber_species" => Advert.timber_species_options, "timber_for_sale" => Advert.timber_for_sale_options,
         "buyer_of" => Advert.buyer_of_options, "supplier_of" => Advert.supplier_of_options,
-        "services" => Advert.services_options)
+        "services" => Advert.services_options,
+        # exactly as the browse menu (_nav_menu.html.erb) builds it
+        "buyer_or_supplier_of" => Advert.buyer_of_options.concat(Advert.supplier_of_options).map(&:capitalize).uniq)
     RUBY
     out, err, status = Open3.capture3(RbConfig.ruby, "-e", script)
     assert status.success?, err
@@ -27,10 +29,25 @@ class OptionListsTest < Minitest::Test
 
   def test_defaults_are_the_original_lists
     original = original_lists
-    assert_equal OptionLists::KEYS.sort, original.keys.sort
+    original["supplier_of"] = original["supplier_of"].map { |item| item == "logs" ? "Logs" : item }
     OptionLists::KEYS.each do |key|
-      assert_equal original[key], OptionLists.defaults[key].items, key
+      assert_equal original.fetch(key), OptionLists.defaults[key].items, key
     end
+  end
+
+  def test_logs_is_capitalised_in_supplier_of
+    assert_includes original_lists["supplier_of"], "logs"
+    assert_includes OptionLists.defaults[:supplier_of].items, "Logs"
+    refute_includes OptionLists.defaults[:supplier_of].items, "logs"
+  end
+
+  def test_browse_menu_merges_buyer_and_supplier_of_as_before
+    assert_equal original_lists["buyer_or_supplier_of"], OptionLists.defaults.buyer_or_supplier_of
+  end
+
+  def test_browse_menu_merge_capitalises_and_removes_repeats
+    lists = OptionLists.defaults.update(:buyer_of, items: ["timber", "Logs"]).update(:supplier_of, items: ["Timber", "kiln"])
+    assert_equal ["Timber", "Logs", "Kiln"], lists.buyer_or_supplier_of
   end
 
   def test_default_headings
