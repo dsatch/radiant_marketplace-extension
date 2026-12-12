@@ -8,3 +8,4 @@ end
 
 require "radiant_marketplace/option_list"
 require "radiant_marketplace/option_lists"
+require "radiant_marketplace/choice_renames"

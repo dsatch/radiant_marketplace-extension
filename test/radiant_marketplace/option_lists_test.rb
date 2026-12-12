@@ -29,16 +29,15 @@ class OptionListsTest < Minitest::Test
 
   def test_defaults_are_the_original_lists
     original = original_lists
-    original["supplier_of"] = original["supplier_of"].map { |item| item == "logs" ? "Logs" : item }
+    original["supplier_of"] = RadiantMarketplace::ChoiceRenames.apply("supplier_of", original["supplier_of"])
     OptionLists::KEYS.each do |key|
       assert_equal original.fetch(key), OptionLists.defaults[key].items, key
     end
   end
 
-  def test_logs_is_capitalised_in_supplier_of
-    assert_includes original_lists["supplier_of"], "logs"
-    assert_includes OptionLists.defaults[:supplier_of].items, "Logs"
-    refute_includes OptionLists.defaults[:supplier_of].items, "logs"
+  def test_renamed_supplier_of_items
+    assert_equal [["logs", "Logs"], ["Structural Glulam", "Structural glulam"]],
+                 original_lists["supplier_of"].zip(OptionLists.defaults[:supplier_of].items).reject { |a, b| a == b }
   end
 
   def test_browse_menu_merges_buyer_and_supplier_of_as_before

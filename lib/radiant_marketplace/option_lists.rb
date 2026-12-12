@@ -7,8 +7,9 @@ module RadiantMarketplace
     KEYS = %w[categories regions timber_species timber_for_sale buyer_of supplier_of services].freeze
 
     # Today's lists from the Advert model, so a site that doesn't change
-    # them sees no difference. The one change: "logs" in Supplier of is
-    # capitalised, to match the other items.
+    # them sees no difference. Two items in Supplier of are renamed, as
+    # listed in ChoiceRenames: "logs" is now "Logs" and "Structural
+    # Glulam" is now "Structural glulam".
     DEFAULTS = {
       "categories" => ["Category", ["supplier of", "timber for sale", "buyer of", "services"]],
       "regions" => ["Region", ["Northland", "Auckland", "Waikato", "Bay of Plenty", "Gisborne", "Hawkes Bay",
@@ -26,7 +27,7 @@ module RadiantMarketplace
                                                 "Timber for structural glulam - graded"]],
       "buyer_of" => ["Buyer of", ["Timber", "Logs", "Standing trees", "Firewood"]],
       "supplier_of" => ["Supplier of", ["Timber", "Logs", "Sawmills", "Machinery", "Firewood", "Trees",
-                                        "Structural Glulam", "Glue-laminated timber panels", "Outdoor furniture",
+                                        "Structural glulam", "Glue-laminated timber panels", "Outdoor furniture",
                                         "Indoor furniture/cabinet/joinery", "Panelling/sarking", "Benchtops", "Trusses"]],
       "services" => ["Services", ["Logging and harvesting", "Log brokerage", "Log transport", "Timber transport",
                                   "Sawmilling service", "Kiln drying service", "Machining and profiling",
