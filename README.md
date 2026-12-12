@@ -10,6 +10,8 @@ see the [wiki](https://github.com/nzffa/radiant-nzffa_marketplace-extension/wiki
 
 ## The `rails8` branch
 
-The port to Rails 8 starts on the `rails8` branch, as a new gem, `radiant_marketplace` (module `RadiantMarketplace`). So far it is only the gem's skeleton: nothing is ported yet, and the Rails 2.3 code is still alongside. Parts move into `lib/radiant_marketplace` one at a time, unchanged, with tests.
+The port to Rails 8 starts on the `rails8` branch, as a new gem, `radiant_marketplace` (module `RadiantMarketplace`). The Rails 2.3 code is still alongside, and parts move into `lib/radiant_marketplace` one at a time, with tests.
+
+So far it holds the marketplace's seven lists, which are hard-coded in the old `Advert` model: categories, regions, timber species, timber for sale, buyer of, supplier of and services. `RadiantMarketplace::OptionLists` lets a site change each list's heading and items; an empty list is hidden. The defaults are the old lists, unchanged, and a test checks them against the old model. When an advert is next saved, any choice no longer in its list is dropped. Which lists there are, and the advert columns they fill, stay as they were. Storing the lists and editing them in the admin follow when the extension itself is ported.
 
 Run the tests with `bundle install` and `bundle exec rake`.
