@@ -17,7 +17,9 @@ A Radiant CMS extension that adds a members' marketplace to the Radiant membersh
 
 ## Radius tags
 
-Pages show the marketplace with these tags: `<r:adverts/>`, `<r:my_adverts/>`, `<r:new_advert/>`, `<r:edit_company_listing/>` and `<r:register/>`, plus `<r:hello_or_login/>` and `<r:hello_or_blank/>` for a greeting with account links.
+Pages show the marketplace with these tags: `<r:adverts/>`, `<r:my_adverts/>`, `<r:new_advert/>` and `<r:edit_company_listing/>`.
+
+The Rails 2.3 version also defined `<r:hello_or_login/>`, `<r:hello_or_blank/>` and `<r:register/>`. They link to the membership manager's pages, so they move to [the membership manager](https://github.com/dsatch/Radiant-membership-manager-extension) under the same names, and this gem won't define them; pages using them keep working on a site with the membership manager.
 
 See the original extension's [wiki](https://github.com/nzffa/radiant-nzffa_marketplace-extension/wiki) for more on the Rails 2.3 version.
 
