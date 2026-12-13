@@ -1,12 +1,25 @@
 # Marketplace
 
-A Radiant CMS extension that adds reader group subscription levies and a marketplace to the NZFFA member management system. Front-end administration login is provided for each group secretary to access and edit records within group directories.
+A Radiant CMS extension that adds a members' marketplace to the Radiant membership manager extension. Members place adverts and a company listing; anyone can browse and search them. It is built on the Reader extension's readers and groups, and uses the membership manager to decide who may advertise.
 
-see the [wiki](https://github.com/nzffa/radiant-nzffa_marketplace-extension/wiki) for details.
+## What it provides
 
-## License
- 
- The NZFFA radiant-nzffa_marketplace-extension source code is released under the MIT license and is copyright (c) 2011-2016 NZFFA.
+- **Adverts:** a member writes a title, description and picture, and chooses from the marketplace's lists (category, timber species, timber for sale, buyer of, supplier of and services). An advert lasts a month, and the member can renew it from their adverts page.
+- **A company listing:** each member can have one listing describing their business, which doesn't expire. Its contact details and region come from the member's own reader record, and editing the listing updates them.
+- **Browsing and searching:** the public marketplace page lists current adverts and company listings, eight to a page, sorted by date or title. A search matches every word against the advert and the member's organisation, name, website, address and region. The browse menu offers each list's items as ready-made searches.
+- **Admin:** admins and designers can view, edit and delete any advert from the Marketplace tab.
+
+## Integration with the membership manager
+
+- **Who may advertise:** a signed-in reader must belong to one of the marketplace's member groups, set in the membership manager's settings. Others are turned away.
+- **Whose adverts show:** only adverts from readers still in those groups appear, so an advert is hidden when its member's membership lapses and shows again when they rejoin.
+- **Member pages:** the marketplace links to the membership manager's sign-up, account and membership details pages, and returns members there after they edit their company listing.
+
+## Radius tags
+
+Pages show the marketplace with these tags: `<r:adverts/>`, `<r:my_adverts/>`, `<r:new_advert/>`, `<r:edit_company_listing/>` and `<r:register/>`, plus `<r:hello_or_login/>` and `<r:hello_or_blank/>` for a greeting with account links.
+
+See the original extension's [wiki](https://github.com/nzffa/radiant-nzffa_marketplace-extension/wiki) for more on the Rails 2.3 version.
 
 ## The `rails8` branch
 
@@ -15,3 +28,9 @@ The port to Rails 8 starts on the `rails8` branch, as a new gem, `radiant_market
 So far it holds the marketplace's seven lists, which are hard-coded in the old `Advert` model: categories, regions, timber species, timber for sale, buyer of, supplier of and services. `RadiantMarketplace::OptionLists` lets a site change each list's heading and items; an empty list is hidden. The defaults are the old lists, with two Supplier of items renamed ("logs" to "Logs", "Structural Glulam" to "Structural glulam"), and a test checks them against the old model. `RadiantMarketplace::ChoiceRenames` is the step the port runs once to rename those choices in existing adverts, so none are lost. `OptionLists#buyer_or_supplier_of` gives the browse menu's merged "Supplier of / Buyer of" list, built as before. When an advert is next saved, any choice no longer in its list is dropped. Which lists there are, and the advert columns they fill, stay as they were. Storing the lists and editing them in the admin follow when the extension itself is ported.
 
 Run the tests with `bundle install` and `bundle exec rake`.
+
+## License
+
+The source code is released under the MIT license and is copyright (c) 2011-2016 NZFFA.
+
+Created by Craig Ambrose, Robert Guthrie and Benny Degezelle.
