@@ -33,6 +33,8 @@ So far it holds the marketplace's seven lists, which are hard-coded in the old `
 
 `RadiantMarketplace::AdvertSearch` is the marketplace's search, sorting and paging, moved unchanged from `AdvertsController`. Every word of a search must appear in at least one of 17 advert and member fields; results sort newest first unless another order is asked for, eight to a page. It gives the same find and paging options the controller passed to Rails, and a test runs the old controller code side by side to check they match.
 
+`RadiantMarketplace::AdvertRules` holds the advert rules, moved unchanged from the `Advert` model and `AdvertsController`: an advert needs an owner, an expiry date, a title of at least 3 characters and a description of at least 15, while a company listing needs only an owner; adverts expire a calendar month after they're placed or renewed; plus the short preview, the advert's web address and the owner's one-line postal address. The check for a second company listing is ported too, but in the old code it never stopped the save; whether the port should is still to decide.
+
 Run the tests with `bundle install` and `bundle exec rake`.
 
 ## License
