@@ -31,6 +31,8 @@ So far it holds the marketplace's seven lists, which are hard-coded in the old `
 
 `RadiantMarketplace::LayoutSetting` picks the Radiant layout the marketplace's pages are shown in, from the `marketplace.layout` setting. The advert pages named the "fft" layout in code; the port copies "fft" into the setting, so nothing changes for Specialty Timbers. Left blank, the marketplace uses the reader extension's layout (`reader.layout`).
 
+`RadiantMarketplace::AdvertSearch` is the marketplace's search, sorting and paging, moved unchanged from `AdvertsController`. Every word of a search must appear in at least one of 17 advert and member fields; results sort newest first unless another order is asked for, eight to a page. It gives the same find and paging options the controller passed to Rails, and a test runs the old controller code side by side to check they match.
+
 Run the tests with `bundle install` and `bundle exec rake`.
 
 ## License
