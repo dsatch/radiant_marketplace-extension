@@ -29,6 +29,8 @@ So far it holds the marketplace's seven lists, which are hard-coded in the old `
 
 `RadiantMarketplace::MemberGroups` holds the reader groups whose members may use the marketplace, from the `marketplace.member_group_ids` setting: a list of group ids, as many as a site needs. A reader in any of them may place adverts, and only their adverts are shown, as before. It replaces the two group ids the membership manager kept for the marketplace (`stnz.fft_marketplace_group_id` and `stnz.st_group_id`), which the port copies into the new setting. A reader outside the groups is told which groups to join, by name.
 
+`RadiantMarketplace::LayoutSetting` picks the Radiant layout the marketplace's pages are shown in, from the `marketplace.layout` setting. The advert pages named the "fft" layout in code; the port copies "fft" into the setting, so nothing changes for Specialty Timbers. Left blank, the marketplace uses the reader extension's layout (`reader.layout`).
+
 Run the tests with `bundle install` and `bundle exec rake`.
 
 ## License
