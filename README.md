@@ -11,7 +11,7 @@ A Radiant CMS extension that adds a members' marketplace to the Radiant membersh
 
 ## Integration with the membership manager
 
-- **Who may advertise:** a signed-in reader must belong to one of the marketplace's member groups, set in the membership manager's settings. Others are turned away.
+- **Who may advertise:** a signed-in reader must belong to one of the marketplace's member groups, set in the `marketplace.member_group_ids` setting. Others are told which groups to join. The membership manager can add members to those groups when they pay, as Specialty Timbers does for its marketplace listing.
 - **Whose adverts show:** only adverts from readers still in those groups appear, so an advert is hidden when its member's membership lapses and shows again when they rejoin.
 - **Member pages:** the marketplace links to the membership manager's sign-up, account and membership details pages, and returns members there after they edit their company listing.
 
@@ -26,6 +26,8 @@ See the original extension's [wiki](https://github.com/nzffa/radiant-nzffa_marke
 The port to Rails 8 starts on the `rails8` branch, as a new gem, `radiant_marketplace` (module `RadiantMarketplace`). The Rails 2.3 code is still alongside, and parts move into `lib/radiant_marketplace` one at a time, with tests.
 
 So far it holds the marketplace's seven lists, which are hard-coded in the old `Advert` model: categories, regions, timber species, timber for sale, buyer of, supplier of and services. `RadiantMarketplace::OptionLists` lets a site change each list's heading and items; an empty list is hidden. The defaults are the old lists, with two Supplier of items renamed ("logs" to "Logs", "Structural Glulam" to "Structural glulam"), and a test checks them against the old model. `RadiantMarketplace::ChoiceRenames` is the step the port runs once to rename those choices in existing adverts, so none are lost. `OptionLists#buyer_or_supplier_of` gives the browse menu's merged "Supplier of / Buyer of" list, built as before. When an advert is next saved, any choice no longer in its list is dropped. Which lists there are, and the advert columns they fill, stay as they were. Storing the lists and editing them in the admin follow when the extension itself is ported.
+
+`RadiantMarketplace::MemberGroups` holds the reader groups whose members may use the marketplace, from the `marketplace.member_group_ids` setting: a list of group ids, as many as a site needs. A reader in any of them may place adverts, and only their adverts are shown, as before. It replaces the two group ids the membership manager kept for the marketplace (`stnz.fft_marketplace_group_id` and `stnz.st_group_id`), which the port copies into the new setting. A reader outside the groups is told which groups to join, by name.
 
 Run the tests with `bundle install` and `bundle exec rake`.
 
