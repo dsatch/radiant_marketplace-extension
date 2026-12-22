@@ -1,0 +1,39 @@
+<% reader = advert.reader %>
+<tr style="vertical-align:top">
+  <td>
+    <table>
+      <tr>
+        <td colspan="2">
+          <b class="title"><%= reader.organisation %></b>
+          <%= reader.region %>
+          <br>
+          <%= advert.business_description %>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <% { contact_person: reader.contact_person, phone_number: reader.phone, fax_number: reader.fax, mobile_number: reader.mobile,
+               postal_address: advert.reader_postal_address, physical_address: reader.physical_address }.each do |name, value| %>
+            <% if value.present? %>
+              <b><%= field_label(name) %>:</b> <%= value %><br>
+            <% end %>
+          <% end %>
+          <% if (email = shown_email(reader)) %>
+            <b><%= field_label(:email_address) %>:</b> <%= mail_to email %><br>
+          <% end %>
+          <% if reader.website.present? %>
+            <b><%= field_label(:website) %>:</b> <%= link_to website_url(reader.website), website_url(reader.website), target: '_blank', rel: 'noopener' %>
+          <% end %>
+        </td>
+        <td>
+          <% %w[timber_species supplier_of timber_for_sale buyer_of services].each do |key| %>
+            <% if advert[key].any? %>
+              <b><span class="listing_title <%= key %>"><%= lists[key].heading %>:</span></b>
+              <%= advert[key].join(', ') %><br>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>

@@ -1,0 +1,19 @@
+<h1><%= t('marketplace_extension.lists.edit', name: @list.heading_was.presence || @list.heading) %></h1>
+<%= form_with model: @list, scope: :list, url: admin_marketplace_list_path(params[:id]), method: :patch do |f| %>
+  <div class="form-area">
+    <p>
+      <%= f.label :heading, t('marketplace_extension.lists.heading') %>
+      <%= f.text_field :heading, class: 'textbox', maxlength: 255, size: 40 %>
+    </p>
+    <p>
+      <%= f.label :items, t('marketplace_extension.lists.items') %>
+      <%= f.text_area :items, class: 'textarea', rows: 25, style: 'width: 100%' %>
+      <small><%= t('marketplace_extension.lists.note') %></small>
+    </p>
+  </div>
+  <p class="buttons">
+    <%= save_model_button(@list) %>
+    <%= t('or') %>
+    <%= link_to t('cancel'), admin_marketplace_lists_path %>
+  </p>
+<% end %>

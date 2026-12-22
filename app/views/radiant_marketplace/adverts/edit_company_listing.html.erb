@@ -1,0 +1,17 @@
+<% @title = t('marketplace_extension.company_listing') %>
+<h2><%= @title %></h2>
+<%= members_link %>
+
+<%= form_with model: @advert, url: @advert.persisted? ? advert_path(@advert) : adverts_path, multipart: true do |f| %>
+  <%= render 'errors', advert: @advert %>
+  <%= hidden_field_tag 'advert[is_company_listing]', '1', id: nil unless @advert.persisted? %>
+  <%= render 'radiant_marketplace/adverts/reader_fields', reader: @advert.reader, email: true %>
+  <p>
+    <%= f.label :business_description, field_label(:business_description) %><br>
+    <%= f.text_area :business_description, rows: 6, cols: 50 %>
+  </p>
+  <% %w[timber_species timber_for_sale buyer_of supplier_of services].each do |key| %>
+    <%= choices @advert, key %>
+  <% end %>
+  <p><%= f.submit t('marketplace_extension.save') %></p>
+<% end %>

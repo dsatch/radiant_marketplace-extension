@@ -1,0 +1,28 @@
+<% reader = @advert.reader %>
+<div style="padding: 0 20px 0 20px">
+  <% if @advert.categories.any? %>
+    <p><%= ad_type_badge(@advert.categories.first) %></p>
+  <% end %>
+  <h2><%= @advert.title %></h2>
+  <% if (image = picture(@advert, 'medium')) %>
+    <p><%= image %></p>
+  <% end %>
+  <p><%= reader.region %></p>
+  <% if (email = shown_email(reader)) %>
+    <p><%= mail_to email, t('marketplace_extension.send_email'), subject: @advert.title %></p>
+  <% end %>
+  <p><%= make_pretty(@advert.body) %></p>
+
+  <hr>
+
+  <h2><%= reader.organisation %></h2>
+  <p><%= @advert.business_description %></p>
+  <%= render 'contact', reader: reader %>
+
+  <h3><%= t('marketplace_extension.listings_by', name: reader.organisation.presence || reader.name) %></h3>
+  <ul>
+    <% @other_listings.each do |other| %>
+      <li><%= link_to other.title, advert_path(other) %></li>
+    <% end %>
+  </ul>
+</div>

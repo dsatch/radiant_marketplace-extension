@@ -1,0 +1,11 @@
+<h1><%= t('marketplace_extension.advert') %></h1>
+<p>
+  <%= link_to t('marketplace_extension.adverts'), admin_adverts_path %>
+  <%= link_to t('marketplace_extension.edit'), edit_admin_advert_path(@advert) %>
+  <%= link_to t('marketplace_extension.delete'), admin_advert_path(@advert), data: { turbo_method: :delete, turbo_confirm: t('marketplace_extension.confirm_delete', title: @advert.title) } %>
+</p>
+<% { t('marketplace_extension.admin.owner') => @advert.reader&.name, lists[:categories].heading => @advert.categories.join(', '),
+     field_label(:title) => @advert.title, field_label(:body) => make_pretty(@advert.body), field_label(:expires_on) => @advert.expires_on,
+     field_label(:image) => picture(@advert, 'medium') }.each do |name, value| %>
+  <p><strong><%= name %></strong> <%= value %></p>
+<% end %>

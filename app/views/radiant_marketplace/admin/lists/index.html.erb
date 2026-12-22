@@ -1,0 +1,20 @@
+<h1><%= t('marketplace_extension.lists.lists') %></h1>
+<p><%= t('marketplace_extension.lists.about') %></p>
+<div>
+  <table class="index" id="marketplace_lists">
+    <thead>
+      <tr>
+        <th><%= t('marketplace_extension.lists.heading') %></th>
+        <th><%= t('marketplace_extension.lists.items') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @lists.each do |list| %>
+        <tr>
+          <td class="name"><%= link_to list.heading, edit_admin_marketplace_list_path(list.key) %></td>
+          <td><%= list.item_lines.any? ? truncate(list.item_lines.join(', '), length: 120) : t('marketplace_extension.lists.hidden') %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

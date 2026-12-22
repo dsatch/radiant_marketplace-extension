@@ -1,6 +1,6 @@
 require "test_helper"
 
-# Until the first part is ported, this checks the gem loads and builds.
+# The gem loads and builds.
 class GemTest < Minitest::Test
   def test_version
     assert_match(/\A\d+\.\d+\.\d+/, RadiantMarketplace::VERSION)

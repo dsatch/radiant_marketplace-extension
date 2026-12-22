@@ -17,7 +17,7 @@ class LayoutSettingTest < Minitest::Test
 
   # The port copies today's layout into the setting.
   def test_the_old_layout_is_the_one_in_the_advert_pages
-    controller = File.read(File.expand_path("../../app/controllers/adverts_controller.rb", __dir__))
+    controller = File.read(File.expand_path("../../legacy/app/controllers/adverts_controller.rb", __dir__))
     assert_includes controller, %(radiant_layout "#{LayoutSetting::OLD_LAYOUT}")
   end
 end

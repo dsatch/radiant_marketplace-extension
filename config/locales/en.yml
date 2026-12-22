@@ -1,3 +1,91 @@
----
 en:
   marketplace: Marketplace
+  config:
+    marketplace:
+      member_group_ids: "marketplace member groups (group ids, separated by commas)"
+      current_subscription?: "show only members with a current subscription"
+      layout: "marketplace layout"
+      browse_menu?: "show the browse menu above the adverts"
+      members_path: "members' page address, such as /members/membership"
+      join_path: "page about joining, such as /membership"
+  marketplace_extension:
+    marketplace: Marketplace
+    advert: Advert
+    adverts: Adverts
+    my_adverts: My adverts
+    new_advert: New advert
+    edit_advert: Edit advert
+    company_listing: Company listing
+    members_page: Membership page
+    search: "Search:"
+    search_button: Search
+    none_found: No adverts were found.
+    not_found: Advert not found
+    send_email: Send e-mail
+    listings_by: "Listings by %{name}"
+    please_select: Please select
+    place: Place advert
+    save: Save
+    extend: Extend
+    edit: Edit
+    delete: Delete
+    created: Advert was successfully created.
+    updated: Advert was successfully updated.
+    deleted: Advert was deleted.
+    listing_saved: Your company listing was saved.
+    not_saved: "It wasn't saved, because:"
+    confirm_extend: "This will extend your advert until %{date}."
+    confirm_delete: "Really delete advert titled: '%{title}'?"
+    browse:
+      place: Members can place adverts here.
+      join: To join, click here.
+      start: Start typing into the search box, or choose from these lists.
+    fields:
+      title: Title
+      body: Description
+      image: Picture
+      snippet: Snippet
+      expires_on: Expires on
+      business_description: Business description
+      organisation: Organisation
+      region: Region
+      contact_person: Contact person
+      phone: Phone
+      phone_number: Phone number
+      fax: Fax
+      fax_number: Fax number
+      mobile: Mobile
+      mobile_number: Mobile number
+      email: Email
+      email_address: Email address
+      website: Website
+      postal_address: Postal address
+      physical_address: Physical address
+      post_line1: Line 1
+      post_line2: Line 2
+      post_city: City
+      post_country: Country
+      postcode: Postcode
+    admin:
+      owner: Owner
+      untitled: Untitled
+      contact: The owner's contact details
+    lists:
+      lists: Marketplace lists
+      about: What members choose from in their adverts and company listings, and the browse menu's searches.
+      heading: Heading
+      items: Items
+      hidden: "Hidden: it has no items"
+      edit: "Edit list: %{name}"
+      note: One item on each line. A list with none is hidden. An advert keeps an item you remove until it's next edited.
+    error:
+      second_listing: You already have a company listing.
+      picture_type: must be a JPEG, PNG, GIF or WebP picture
+      picture_size: must be between 1 KB and 5 MB
+      picture_unreadable: couldn't be read, or is too large
+    expiry:
+      subject: "Your listing will expire in %{count} days"
+      dear: "Dear %{name},"
+      due: "Your listing titled '%{title}' is due to expire on %{date}."
+      extend_html: "To extend the expiry date by one month, visit %{link} and click Extend."
+      thanks: Thank you.

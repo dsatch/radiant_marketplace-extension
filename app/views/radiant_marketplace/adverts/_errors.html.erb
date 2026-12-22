@@ -1,0 +1,10 @@
+<% if advert.errors.any? %>
+  <div class="errorExplanation" id="errorExplanation" role="alert">
+    <p><%= t('marketplace_extension.not_saved') %></p>
+    <ul>
+      <% advert.errors.full_messages.uniq.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

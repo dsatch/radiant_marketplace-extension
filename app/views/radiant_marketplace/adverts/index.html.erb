@@ -1,0 +1,16 @@
+<% @title = t('marketplace_extension.marketplace') %>
+<%= render 'browse_menu' if RadiantMarketplace::Settings.on?('marketplace.browse_menu?') %>
+<%= render partial: 'radiant_reader/accounts/flasher' %>
+<%= form_with url: adverts_path, method: :get, id: 'query-form', data: { marketplace_search: index_table_adverts_path } do %>
+  <p>
+    <%= hidden_field_tag 'sort', params[:sort].is_a?(String) ? params[:sort] : 'date' %>
+    <%= label_tag 'query', t('marketplace_extension.search') %>
+    <%= search_field_tag 'query', params[:query].is_a?(String) ? params[:query] : nil, size: 20 %>
+    <%= submit_tag t('marketplace_extension.search_button'), name: nil %>
+  </p>
+<% end %>
+
+<div id="table">
+  <%= render 'table' %>
+</div>
+<%= marketplace_script %>

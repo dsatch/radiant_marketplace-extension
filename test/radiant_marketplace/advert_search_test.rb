@@ -27,8 +27,8 @@ class AdvertSearchTest < Minitest::Test
         def self.respond_to_missing?(*) = true
         attr_accessor :params
       end
-      load #{File.expand_path("../../app/controllers/marketplace_controller.rb", __dir__).inspect}
-      load #{File.expand_path("../../app/controllers/adverts_controller.rb", __dir__).inspect}
+      load #{File.expand_path("../../legacy/app/controllers/marketplace_controller.rb", __dir__).inspect}
+      load #{File.expand_path("../../legacy/app/controllers/adverts_controller.rb", __dir__).inspect}
       cases = JSON.parse(ARGV[0], symbolize_names: true)
       puts JSON.generate(cases.map { |params|
         controller = AdvertsController.new

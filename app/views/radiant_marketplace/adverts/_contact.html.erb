@@ -1,0 +1,11 @@
+<%= contact :region, reader.region %>
+<%= contact :contact_person, reader.contact_person %>
+<%= contact :phone, reader.phone %>
+<%= contact :fax, reader.fax %>
+<%= contact :mobile, reader.mobile %>
+<% if (email = shown_email(reader)) %>
+  <p><%= field_label(:email) %>: <%= mail_to email %></p>
+<% end %>
+<% if reader.website.present? %>
+  <p><%= field_label(:website) %>: <%= link_to website_url(reader.website), website_url(reader.website) %></p>
+<% end %>

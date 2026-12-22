@@ -6,8 +6,8 @@ require "rbconfig"
 class AdvertRulesTest < Minitest::Test
   include RadiantMarketplace
 
-  MODEL = File.expand_path("../../app/models/advert.rb", __dir__)
-  CONTROLLER = File.expand_path("../../app/controllers/adverts_controller.rb", __dir__)
+  MODEL = File.expand_path("../../legacy/app/models/advert.rb", __dir__)
+  CONTROLLER = File.expand_path("../../legacy/app/controllers/adverts_controller.rb", __dir__)
 
   BODIES = [nil, "", "Short", "x" * 78, "x" * 79, "y" * 200, "Kiln-dried rimu ā " * 6].freeze
   TITLES = [[1, nil], [12, ""], [7, "Rimu slabs"], [42, "Macrocarpa 4x2 – 50% off!"], [3, "Ōtaki kauri"]].freeze

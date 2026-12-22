@@ -1,0 +1,12 @@
+<% reader = @advert.reader %>
+<% if @advert.title.present? %><b class="main title"><%= @advert.title %></b><% end %>
+<h2><%= reader.organisation %></h2>
+<%= picture(@advert, 'medium') %>
+
+<p><%= @advert.business_description %></p>
+<%= render 'contact', reader: reader %>
+<% %w[timber_species timber_for_sale buyer_of supplier_of services].each do |key| %>
+  <% if @advert[key].any? %>
+    <p><%= lists[key].heading %>: <%= @advert[key].join(', ') %></p>
+  <% end %>
+<% end %>

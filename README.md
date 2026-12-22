@@ -1,43 +1,78 @@
 # Marketplace
 
-A Radiant CMS extension that adds a members' marketplace to the Radiant membership manager extension. Members place adverts and a company listing; anyone can browse and search them. It is built on the Reader extension's readers and groups, and uses the membership manager to decide who may advertise.
+A Radiant CMS extension that adds a members' marketplace to a site with the Reader extension. Members place adverts and a company listing; anyone can browse and search them. The reader groups decide who may advertise, and the membership manager can put paying members in those groups.
 
 ## What it provides
 
-- **Adverts:** a member writes a title, description and picture, and chooses from the marketplace's lists (category, timber species, timber for sale, buyer of, supplier of and services). An advert lasts a month, and the member can renew it from their adverts page.
+- **Adverts:** a member writes a title and description, adds a picture (JPEG, PNG, GIF or WebP, up to 5 MB), and chooses from the marketplace's lists (category, timber species, timber for sale, buyer of, supplier of and services). An advert lasts a month, and the member can renew it from their adverts page.
 - **A company listing:** each member can have one listing describing their business, which doesn't expire. Its contact details and region come from the member's own reader record, and editing the listing updates them.
 - **Browsing and searching:** the public marketplace page lists current adverts and company listings, eight to a page, sorted by date or title. A search matches every word against the advert and the member's organisation, name, website, address and region. The browse menu offers each list's items as ready-made searches.
-- **Admin:** admins and designers can view, edit and delete any advert from the Marketplace tab.
+- **Admin:** admins and designers can view, edit and delete any advert from the Marketplace tab. A member's contact details can be changed there too; their email address needs an administrator.
 
 ## Integration with the membership manager
 
 - **Who may advertise:** a signed-in reader must belong to one of the marketplace's member groups, set in the `marketplace.member_group_ids` setting. Others are told which groups to join. The membership manager can add members to those groups when they pay, as Specialty Timbers does for its marketplace listing.
 - **Whose adverts show:** only adverts from readers still in those groups appear, so an advert is hidden when its member's membership lapses and shows again when they rejoin.
-- **Member pages:** the marketplace links to the membership manager's sign-up, account and membership details pages, and returns members there after they edit their company listing.
+- **Member pages:** the marketplace can link to the membership manager's sign-up page, and return members to their membership page after they edit their company listing.
 
 ## Radius tags
 
 Pages show the marketplace with these tags: `<r:adverts/>`, `<r:my_adverts/>`, `<r:new_advert/>` and `<r:edit_company_listing/>`.
 
-The Rails 2.3 version also defined `<r:hello_or_login/>`, `<r:hello_or_blank/>` and `<r:register/>`. They link to the membership manager's pages, so they move to [the membership manager](https://github.com/dsatch/Radiant-membership-manager-extension) under the same names, and this gem won't define them; pages using them keep working on a site with the membership manager.
+The Rails 2.3 version also defined `<r:hello_or_login/>`, `<r:hello_or_blank/>` and `<r:register/>`. They link to the membership manager's pages, so they are in [the membership manager](https://github.com/dsatch/Radiant-membership-manager-extension) now, under the same names.
 
 See the original extension's [wiki](https://github.com/nzffa/radiant-nzffa_marketplace-extension/wiki) for more on the Rails 2.3 version.
 
-## The `rails8` branch
+## Setting it up
 
-The port to Rails 8 starts on the `rails8` branch, as a new gem, `radiant_marketplace` (module `RadiantMarketplace`). The Rails 2.3 code is still alongside, and parts move into `lib/radiant_marketplace` one at a time, with tests.
+The gem is `radiant_marketplace` (module `RadiantMarketplace`), for Radiant on Rails 8. It needs the [reader extension](https://github.com/dsatch/radiant-reader-extension) and works with or without the membership manager. Pictures need libvips on the server.
 
-So far it holds the marketplace's seven lists, which are hard-coded in the old `Advert` model: categories, regions, timber species, timber for sale, buyer of, supplier of and services. `RadiantMarketplace::OptionLists` lets a site change each list's heading and items; an empty list is hidden. The defaults are the old lists, with two Supplier of items renamed ("logs" to "Logs", "Structural Glulam" to "Structural glulam"), and a test checks them against the old model. `RadiantMarketplace::ChoiceRenames` is the step the port runs once to rename those choices in existing adverts, so none are lost. `OptionLists#buyer_or_supplier_of` gives the browse menu's merged "Supplier of / Buyer of" list, built as before. When an advert is next saved, any choice no longer in its list is dropped. Which lists there are, and the advert columns they fill, stay as they were. Storing the lists and editing them in the admin follow when the extension itself is ported.
+1. Add the gem to the site's Gemfile.
+2. Copy and run its migration: `bin/rails radiant_marketplace:install:migrations db:migrate`.
+3. Set who may advertise in the reader's settings (Readers, Settings, Edit).
+4. Put `<r:adverts/>` on a page, or link to `/adverts`.
 
-`RadiantMarketplace::MemberGroups` holds the reader groups whose members may use the marketplace, from the `marketplace.member_group_ids` setting: a list of group ids, as many as a site needs. A reader in any of them may place adverts, and only their adverts are shown, as before. It replaces the two group ids the membership manager kept for the marketplace (`stnz.fft_marketplace_group_id` and `stnz.st_group_id`), which the port copies into the new setting. A reader outside the groups is told which groups to join, by name.
+### Settings
 
-`RadiantMarketplace::LayoutSetting` picks the Radiant layout the marketplace's pages are shown in, from the `marketplace.layout` setting. The advert pages named the "fft" layout in code; the port copies "fft" into the setting, so nothing changes for Specialty Timbers. Left blank, the marketplace uses the reader extension's layout (`reader.layout`).
+They're in the reader's settings, under "Marketplace".
 
-`RadiantMarketplace::AdvertSearch` is the marketplace's search, sorting and paging, moved unchanged from `AdvertsController`. Every word of a search must appear in at least one of 17 advert and member fields; results sort newest first unless another order is asked for, eight to a page. It gives the same find and paging options the controller passed to Rails, and a test runs the old controller code side by side to check they match.
+| Setting | What it does |
+| --- | --- |
+| `marketplace.member_group_ids` | the ids of the reader groups whose members may advertise, separated by commas. None: nobody may, and no adverts show |
+| `marketplace.current_subscription?` | also ask for a current subscription, not just a group. Off to begin with, and shown only with the membership manager |
+| `marketplace.layout` | the Radiant layout for the marketplace's pages. Blank uses the reader's layout |
+| `marketplace.browse_menu?` | show the browse menu above the adverts. On to begin with |
+| `marketplace.members_path` | where members go after saving their company listing. Blank is their adverts page |
+| `marketplace.join_path` | the page about joining, linked above the adverts for visitors. Blank leaves the link out |
 
-`RadiantMarketplace::AdvertRules` holds the advert rules, moved unchanged from the `Advert` model and `AdvertsController`: an advert needs an owner, an expiry date, a title of at least 3 characters and a description of at least 15, while a company listing needs only an owner; adverts expire a calendar month after they're placed or renewed; plus the short preview, the advert's web address and the owner's one-line postal address. The check for a second company listing is ported too, but in the old code it never stopped the save; whether the port should is still to decide.
+### Lists
 
-Run the tests with `bundle install` and `bundle exec rake`.
+Administrators change the seven lists' headings and items at Marketplace, Lists: categories, regions, timber species, timber for sale, buyer of, supplier of and services. They begin with New Zealand's regions and the old site's timber choices, so an organisation elsewhere, or not about timber, can put in its own. An empty list is hidden. An advert keeps a choice that has left its list until its owner next changes that list on it.
+
+### Emails
+
+`bin/rails radiant_marketplace:email_warnings`, run once a day, emails the owners of adverts that expire in a week. It needs the site's `email.address`, and its address in `site.host`.
+
+## Moving an old site
+
+- The migration keeps the old `adverts` table and its rows, and adds what's missing. It renames two Supplier of choices ("logs" to "Logs", "Structural Glulam" to "Structural glulam") in existing adverts, without changing their dates.
+- Copy the old server's `public/attachments/images` folder across and run `bin/rails "radiant_marketplace:import_pictures[/path/to/images]"`. It only reads that folder, lists any missing pictures, and can be run again. Pictures keep their web addresses.
+- Put the two group ids from `stnz.fft_marketplace_group_id` and `stnz.st_group_id` in `marketplace.member_group_ids`, and "fft" in `marketplace.layout`.
+- The daily `radiant:extensions:marketplace:email_warnings` task is now `radiant_marketplace:email_warnings`.
+
+### What's different
+
+- Choices are tick boxes, in place of the select2 script. The pages need no jQuery or Google scripts, and work without JavaScript.
+- A signed-in reader outside the member groups is told which groups to join, on the reader's own page for that, in place of being sent to the home page.
+- A member who already has a company listing can't add another. The old check for this never stopped the save.
+- My adverts links to the member's company listing.
+- "Please Select" is no longer saved as a region, `https` website addresses work, and an advert without a picture or a contact detail leaves its place out.
+- In the admin, giving an advert to another reader leaves both readers' contact details as they were.
+- Deleting a reader deletes their adverts.
+
+## Tests
+
+`bundle install` and `bundle exec rake`. They run Radiant from its gem on an empty database in a temporary folder. The Rails 2.3 code is in `legacy/`, and some tests run it beside the new code: the searches and rules are compared with the old ones, and the old pages are drawn for the same adverts to check that the new ones show everything they did.
 
 ## License
 

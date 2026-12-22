@@ -1,0 +1,39 @@
+<%# A member's contact details, kept with the reader. %>
+<%= fields_for 'advert[reader_attributes]', reader do |rf| %>
+  <p>
+    <%= rf.label :organisation, field_label(:organisation) %><br>
+    <%= rf.text_field :organisation %>
+  </p>
+  <% regions = lists[:regions] %>
+  <% unless regions.empty? %>
+    <p>
+      <%= rf.label :region, regions.heading %><br>
+      <%# A region that's no longer in the list stays until it's changed. %>
+      <%= rf.select :region, regions.items | [reader.region].compact_blank, include_blank: t('marketplace_extension.please_select') %>
+    </p>
+  <% end %>
+  <% %i[contact_person phone fax mobile].each do |field| %>
+    <p>
+      <%= rf.label field, field_label(field) %><br>
+      <%= rf.text_field field %>
+    </p>
+  <% end %>
+  <p>
+    <%= rf.label :email, field_label(:email) %><br>
+    <% if email %><%= rf.email_field :email %><% else %><%= reader.email %><% end %>
+  </p>
+  <fieldset>
+    <legend><%= field_label(:postal_address) %></legend>
+    <% %i[post_line1 post_line2 post_city post_country postcode].each do |field| %>
+      <%= rf.text_field field, placeholder: field_label(field), 'aria-label': field_label(field) %><br>
+    <% end %>
+  </fieldset>
+  <p>
+    <%= rf.label :physical_address, field_label(:physical_address) %><br>
+    <%= rf.text_area :physical_address, rows: 3, cols: 50, maxlength: 255 %>
+  </p>
+  <p>
+    <%= rf.label :website, field_label(:website) %><br>
+    <%= rf.text_field :website %>
+  </p>
+<% end %>

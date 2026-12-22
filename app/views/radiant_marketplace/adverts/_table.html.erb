@@ -1,0 +1,14 @@
+<% if @adverts.empty? %>
+  <p><%= t('marketplace_extension.none_found') %></p>
+<% else %>
+  <table style="width:100%">
+    <tbody>
+      <% @adverts.each do |advert| %>
+        <%= render advert.is_company_listing? ? 'company_listing_line' : 'advert_line', advert: advert %>
+        <tr><td colspan="2"><hr></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+<%# Links to the whole page, so they work without JavaScript too. %>
+<%= will_paginate @adverts, param_name: :page, params: { action: 'index' } %>

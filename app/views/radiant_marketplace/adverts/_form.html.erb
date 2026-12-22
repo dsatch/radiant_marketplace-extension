@@ -1,0 +1,18 @@
+<%= form_with model: @advert, url: @advert.persisted? ? advert_path(@advert) : adverts_path, multipart: true do |f| %>
+  <%= render 'errors', advert: @advert %>
+  <p>
+    <%= f.label :title, field_label(:title) %><br>
+    <%= f.text_field :title, maxlength: 255, size: 40 %>
+  </p>
+  <p>
+    <%= f.label :body, field_label(:body) %><br>
+    <%= f.text_area :body, rows: 10, cols: 50 %>
+  </p>
+  <%= choices @advert, 'categories' %>
+  <p>
+    <%= f.label :image, field_label(:image) %><br>
+    <%= picture(@advert, 'thumb') unless @advert.errors.any? %>
+    <%= f.file_field :image, accept: RadiantMarketplace::Advert::PICTURES.join(',') %>
+  </p>
+  <p><%= f.submit t("marketplace_extension.#{@advert.persisted? ? 'save' : 'place'}") %></p>
+<% end %>

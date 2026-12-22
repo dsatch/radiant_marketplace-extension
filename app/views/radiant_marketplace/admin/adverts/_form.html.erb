@@ -1,0 +1,48 @@
+<%= form_with model: @advert, url: @advert.persisted? ? admin_advert_path(@advert) : admin_adverts_path, multipart: true do |f| %>
+  <%= render 'radiant_marketplace/adverts/errors', advert: @advert %>
+  <div class="form-area">
+    <p>
+      <%= f.label :reader_id, t('marketplace_extension.admin.owner') %>
+      <%= f.collection_select :reader_id, RadiantReader::Reader.all, :id, :name, include_blank: true %>
+    </p>
+    <p>
+      <%= f.check_box :is_company_listing %>
+      <%= f.label :is_company_listing, t('marketplace_extension.company_listing'), class: 'checkbox' %>
+    </p>
+    <%= choices @advert, 'categories' %>
+    <p>
+      <%= f.label :expires_on, field_label(:expires_on) %>
+      <%= f.date_field :expires_on %>
+    </p>
+    <p>
+      <%= f.label :title, field_label(:title) %>
+      <%= f.text_field :title, class: 'textbox', maxlength: 255, size: 60 %>
+    </p>
+    <p>
+      <%= f.label :body, field_label(:body) %>
+      <%= f.text_area :body, class: 'textarea', style: 'width: 100%', rows: 10 %>
+    </p>
+    <p>
+      <%= f.label :image, field_label(:image) %>
+      <%= picture(@advert, 'thumb') unless @advert.errors.any? %>
+      <%= f.file_field :image, accept: RadiantMarketplace::Advert::PICTURES.join(',') %>
+    </p>
+    <p>
+      <%= f.label :business_description, field_label(:business_description) %>
+      <%= f.text_area :business_description, class: 'textarea', style: 'width: 100%', rows: 6 %>
+    </p>
+    <% %w[timber_species timber_for_sale buyer_of supplier_of services].each do |key| %>
+      <%= choices @advert, key %>
+    <% end %>
+    <% if @advert.persisted? && @advert.reader %>
+      <h3><%= t('marketplace_extension.admin.contact') %></h3>
+      <%= render 'radiant_marketplace/adverts/reader_fields', reader: @advert.reader, email: may_change_email? %>
+    <% end %>
+  </div>
+  <p class="buttons">
+    <%= save_model_button(@advert) %>
+    <%= save_model_and_continue_editing_button(@advert) %>
+    <%= t('or') %>
+    <%= link_to t('cancel'), admin_adverts_path %>
+  </p>
+<% end %>

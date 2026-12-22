@@ -1,0 +1,6 @@
+<fieldset>
+  <h3><%= t('marketplace_extension.marketplace') %></h3>
+  <% RadiantMarketplace::Settings.shown.each do |key| %>
+    <p><%= edit_config key %></p>
+  <% end %>
+</fieldset>

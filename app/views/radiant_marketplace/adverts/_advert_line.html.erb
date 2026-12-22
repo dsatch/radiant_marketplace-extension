@@ -1,0 +1,17 @@
+<tr style="vertical-align:top">
+  <td>
+    <table>
+      <tr>
+        <td class="advert_image_td center"><% if (image = picture(advert, 'thumb')) %><%= link_to image, advert_path(advert) %><% end %></td>
+        <td class="left">
+          <%= ad_type_badge(advert.categories.first) if advert.categories.any? %>
+          <b class="title"><%= link_to advert.title, advert_path(advert) %></b>
+          <br>
+          <%= advert.reader.organisation %>
+          <%= advert.reader.region %>
+          <span class="ad_snippet"><%= advert.snippet %></span>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>

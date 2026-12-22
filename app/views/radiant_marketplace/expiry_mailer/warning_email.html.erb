@@ -1,0 +1,7 @@
+<p><%= t('marketplace_extension.expiry.dear', name: [@advert.reader.forename, @advert.reader.surname].compact_blank.join(' ').presence || @advert.reader.name) %></p>
+
+<p><%= t('marketplace_extension.expiry.due', title: @advert.title, date: l(@advert.expires_on)) %></p>
+
+<p><%= t('marketplace_extension.expiry.extend_html', link: link_to(@my_adverts_url, @my_adverts_url)) %></p>
+
+<p><%= t('marketplace_extension.expiry.thanks') %></p>

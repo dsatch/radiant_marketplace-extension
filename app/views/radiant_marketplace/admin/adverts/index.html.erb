@@ -1,0 +1,33 @@
+<div class="outset">
+  <table class="index" id="adverts">
+    <thead>
+      <tr>
+        <th><%= t('marketplace_extension.admin.owner') %></th>
+        <th><%= field_label(:title) %></th>
+        <th><%= lists[:categories].heading %></th>
+        <th><%= field_label(:snippet) %></th>
+        <th><%= field_label(:expires_on) %></th>
+        <th class="action"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @adverts.each do |advert| %>
+        <% title = advert.title.presence || t(advert.is_company_listing? ? 'marketplace_extension.company_listing' : 'marketplace_extension.admin.untitled') %>
+        <tr>
+          <td><%= advert.reader && (advert.reader.organisation.presence || advert.reader.name) %></td>
+          <td class="name"><%= link_to title, edit_admin_advert_path(advert) %></td>
+          <td><%= advert.categories.join(', ') %></td>
+          <td><%= advert.snippet %></td>
+          <td><%= advert.expires_on %></td>
+          <td class="actions"><%= link_to image('minus') + ' ' + t('remove'), admin_advert_path(advert), class: 'action', data: { turbo_method: :delete, turbo_confirm: t('marketplace_extension.confirm_delete', title: title) } %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<div id="actions">
+  <ul>
+    <li><%= link_to image('plus') + ' ' + t('marketplace_extension.new_advert'), new_admin_advert_path %></li>
+  </ul>
+</div>

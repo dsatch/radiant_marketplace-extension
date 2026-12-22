@@ -1,0 +1,2 @@
+<% @title = @advert.is_company_listing? ? @advert.reader.organisation : @advert.title %>
+<%= render @advert.is_company_listing? ? 'company_listing' : 'advert' %>

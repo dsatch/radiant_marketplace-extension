@@ -1,0 +1,11 @@
+<div class="box" id="marketplace_settings">
+  <h3>
+    <div class="actions">
+      <%= button_to t('edit'), edit_admin_reader_settings_url, method: :get %>
+    </div>
+    <%= t('marketplace_extension.marketplace') %>
+  </h3>
+  <% RadiantMarketplace::Settings.shown.each do |key| %>
+    <p class="ruled"><%= show_config key %></p>
+  <% end %>
+</div>

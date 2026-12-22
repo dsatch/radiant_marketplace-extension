@@ -1,0 +1,25 @@
+<%# The lists as ready-made searches. Choosing one adds it to the search. %>
+<% members, join = %w[members_path join_path].map { RadiantMarketplace::Settings.path("marketplace.#{_1}") } %>
+<% if members || join %>
+  <p>
+    <% if members %><%= link_to t('marketplace_extension.browse.place'), members %><br><% end %>
+    <% if join %><%= link_to t('marketplace_extension.browse.join'), join %><% end %>
+  </p>
+<% end %>
+<p><strong><%= t('marketplace_extension.browse.start') %></strong></p>
+<% merged = "#{lists[:supplier_of].heading} / #{lists[:buyer_of].heading}" %>
+<div class="browse_menu">
+  <% [[lists[:regions].heading, lists[:regions].items], [lists[:timber_species].heading, lists[:timber_species].items],
+      [merged, lists.buyer_or_supplier_of], [lists[:timber_for_sale].heading, lists[:timber_for_sale].items],
+      [lists[:services].heading, lists[:services].items]].each do |heading, items| %>
+    <% next if items.empty? %>
+    <details name="browse_menu">
+      <summary><%= heading %></summary>
+      <ul>
+        <% items.each do |item| %>
+          <li><%= link_to item, adverts_path(query: item) %></li>
+        <% end %>
+      </ul>
+    </details>
+  <% end %>
+</div>

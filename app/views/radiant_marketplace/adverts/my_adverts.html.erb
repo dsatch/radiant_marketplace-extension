@@ -1,0 +1,38 @@
+<% @title = t('marketplace_extension.my_adverts') %>
+<h2><%= @title %></h2>
+<%= render partial: 'radiant_reader/accounts/flasher' %>
+
+<p>
+  <%= link_to t('marketplace_extension.new_advert'), new_advert_path %><br>
+  <%= link_to t('marketplace_extension.company_listing'), edit_company_listing_adverts_path %>
+</p>
+<%= members_link %>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= field_label(:title) %></th>
+      <th><%= lists[:categories].heading %></th>
+      <th><%= field_label(:snippet) %></th>
+      <th><%= field_label(:expires_on) %></th>
+      <th><%= t('marketplace_extension.extend') %></th>
+      <th><%= t('marketplace_extension.edit') %></th>
+      <th><%= t('marketplace_extension.delete') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% until_date = l(RadiantMarketplace::AdvertRules.expires_on(today: Date.current)) %>
+    <% @adverts.each do |advert| %>
+      <tr>
+        <td><%= link_to advert.title, advert_path(advert) %></td>
+        <td><%= advert.categories.join(', ') %></td>
+        <td><%= advert.snippet %></td>
+        <td><%= l(advert.expires_on) if advert.expires_on %></td>
+        <td><%= asking_button t('marketplace_extension.extend'), renew_advert_path(advert), method: :put, confirm: t('marketplace_extension.confirm_extend', date: until_date) %></td>
+        <td><%= link_to t('marketplace_extension.edit'), edit_advert_path(advert) %></td>
+        <td><%= asking_button t('marketplace_extension.delete'), advert_path(advert), method: :delete, confirm: t('marketplace_extension.confirm_delete', title: advert.title) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= marketplace_script %>

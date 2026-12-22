@@ -13,7 +13,7 @@ class OptionListsTest < Minitest::Test
       require "json"
       class Integer; def kilobytes = self * 1024; def megabytes = self * 1024 * 1024; end
       module ActiveRecord; class Base; def self.method_missing(*) = nil; def self.respond_to_missing?(*) = true; end; end
-      load #{File.expand_path("../../app/models/advert.rb", __dir__).inspect}
+      load #{File.expand_path("../../legacy/app/models/advert.rb", __dir__).inspect}
       puts JSON.generate(
         "categories" => Advert::CATEGORIES, "regions" => Advert::REGIONS,
         "timber_species" => Advert.timber_species_options, "timber_for_sale" => Advert.timber_for_sale_options,
