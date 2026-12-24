@@ -76,6 +76,6 @@ Administrators change the seven lists' headings and items at Marketplace, Lists:
 
 ## License
 
-The source code is released under the MIT license and is copyright (c) 2011-2016 NZFFA.
+The source code is released under the MIT license (see [LICENSE](LICENSE)) and is copyright (c) 2011-2016 NZFFA.
 
-Created by Craig Ambrose, Robert Guthrie and Benny Degezelle.
+Created by Craig Ambrose, Robert Guthrie and Benny Degezelle. Rails 8 version by Dean Satchell.

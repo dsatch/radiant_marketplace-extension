@@ -15,7 +15,7 @@ Gem::Specification.new do |spec|
   spec.metadata["source_code_uri"] = spec.homepage
 
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
-    Dir["{app,config,db}/**/*", "lib/radiant_marketplace.rb", "lib/radiant_marketplace/**/*", "lib/tasks/**/*", "README.md"]
+    Dir["{app,config,db}/**/*", "lib/radiant_marketplace.rb", "lib/radiant_marketplace/**/*", "lib/tasks/**/*", "LICENSE", "README.md"]
   end
 
   # Members are the reader extension's readers and groups.
