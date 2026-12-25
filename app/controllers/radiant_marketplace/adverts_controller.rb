@@ -93,7 +93,7 @@ module RadiantMarketplace
     def written
       @written ||= params.fetch(:advert, {}).permit(:title, :body, :image, :business_description, :is_company_listing,
                                                     **Advert::CHOICES.to_h { [_1.to_sym, []] },
-                                                    reader_attributes: ReaderAdverts::FIELDS)
+                                                    reader_attributes: ReaderAdverts::MEMBER_FIELDS)
     end
 
     def advert_fields = written.slice(:title, :body, :image).to_h.symbolize_keys.merge(choices(%w[categories]))

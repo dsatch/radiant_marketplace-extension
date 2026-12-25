@@ -5,7 +5,7 @@ A Radiant CMS extension that adds a members' marketplace to a site with the Read
 ## What it provides
 
 - **Adverts:** a member writes a title and description, adds a picture (JPEG, PNG, GIF or WebP, up to 5 MB), and chooses from the marketplace's lists (category, timber species, timber for sale, buyer of, supplier of and services). An advert lasts a month, and the member can renew it from their adverts page.
-- **A company listing:** each member can have one listing describing their business, which doesn't expire. Its contact details and region come from the member's own reader record, and editing the listing updates them.
+- **A company listing:** each member can have one listing describing their business, which doesn't expire. Its contact details and region come from the member's own reader record, and editing the listing updates them. The email address is shown with a link to the reader's sign-in details, where changing it needs their password.
 - **Browsing and searching:** the public marketplace page lists current adverts and company listings, eight to a page, sorted by date or title. A search matches every word against the advert and the member's organisation, name, website, address and region. The browse menu offers each list's items as ready-made searches.
 - **Admin:** admins and designers can view, edit and delete any advert from the Marketplace tab. A member's contact details can be changed there too; their email address needs an administrator.
 

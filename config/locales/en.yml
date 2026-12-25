@@ -22,6 +22,7 @@ en:
     none_found: No adverts were found.
     not_found: Advert not found
     send_email: Send e-mail
+    change_email: Change the email address you sign in with
     listings_by: "Listings by %{name}"
     please_select: Please select
     place: Place advert

@@ -19,8 +19,15 @@
     </p>
   <% end %>
   <p>
-    <%= rf.label :email, field_label(:email) %><br>
-    <% if email %><%= rf.email_field :email %><% else %><%= reader.email %><% end %>
+    <% if email %><%= rf.label :email, field_label(:email) %><% else %><b><%= field_label(:email) %></b><% end %><br>
+    <% if email %>
+      <%= rf.email_field :email %>
+    <% else %>
+      <%= reader.email %>
+      <% if local_assigns[:email_link] %>
+        <br><%= link_to t('marketplace_extension.change_email'), email_link %>
+      <% end %>
+    <% end %>
   </p>
   <fieldset>
     <legend><%= field_label(:postal_address) %></legend>

@@ -5,7 +5,7 @@
 <%= form_with model: @advert, url: @advert.persisted? ? advert_path(@advert) : adverts_path, multipart: true do |f| %>
   <%= render 'errors', advert: @advert %>
   <%= hidden_field_tag 'advert[is_company_listing]', '1', id: nil unless @advert.persisted? %>
-  <%= render 'radiant_marketplace/adverts/reader_fields', reader: @advert.reader, email: true %>
+  <%= render 'radiant_marketplace/adverts/reader_fields', reader: @advert.reader, email: false, email_link: radiant_reader.reader_account_path %>
   <p>
     <%= f.label :business_description, field_label(:business_description) %><br>
     <%= f.text_area :business_description, rows: 6, cols: 50 %>

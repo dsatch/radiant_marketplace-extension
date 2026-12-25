@@ -146,21 +146,25 @@ class AdvertsTest < ActionDispatch::IntegrationTest
     get "/adverts/edit_company_listing"
     assert_select "input[name='advert[reader_attributes][organisation]'][value=?]", "Ann's Mill"
     assert_select "select[name='advert[reader_attributes][region]'] option[selected]", "Otago"
+    assert_select "input[name='advert[reader_attributes][email]']", 0, "how they sign in, so it's changed with their password"
+    assert_select "a[href='/account/preferences']", "Change the email address you sign in with"
     fields = { is_company_listing: "1", business_description: "Sawing", services: ["", "Design"],
-               reader_attributes: { organisation: "Ann's New Mill", region: "", id: @bob.id, user_id: "1", notes: "x", website: "ann.example.nz" } }
+               reader_attributes: { organisation: "Ann's New Mill", region: "", email: "new@example.nz", id: @bob.id, user_id: "1", notes: "x", website: "ann.example.nz" } }
     post "/adverts", params: { advert: fields }
     assert_redirected_to "/members/membership"
     made = Advert.last
     assert_equal [true, @ann.id, "Sawing", ["Design"], nil], [made.is_company_listing, made.reader_id, made.business_description, made.services, made.expires_on]
     assert_equal ["Ann's New Mill", "", nil, nil, "ann.example.nz"], @ann.reload.then { [_1.organisation, _1.region, _1.user_id, _1.notes, _1.website] }
-    assert_equal "Bob & Co", @bob.reload.organisation
+    assert_equal ["Bob & Co", "ann@example.nz"], [@bob.reload.organisation, @ann.email]
 
     post "/adverts", params: { advert: fields }
     assert_response :unprocessable_entity
     assert_select "#errorExplanation li", "You already have a company listing."
-    patch "/adverts/#{made.to_param}", params: { advert: { business_description: "Milling", reader_attributes: { email: "not an address" } } }
-    assert_response :unprocessable_entity
-    assert_equal ["Sawing", "ann@example.nz"], [made.reload.business_description, @ann.reload.email]
+    @ann.update_columns(surname: "")
+    patch "/adverts/#{made.to_param}", params: { advert: { business_description: "Milling", reader_attributes: { phone: "09 1" } } }
+    assert_response :unprocessable_entity, "the member's own details need to be right too"
+    assert_equal ["Sawing", "03 123"], [made.reload.business_description, @ann.reload.phone]
+    @ann.update_columns(surname: "Smith")
     patch "/adverts/#{made.to_param}", params: { advert: { business_description: "Milling", services: [""] } }
     assert_equal ["Milling", []], made.reload.then { [_1.business_description, _1.services] }
     get "/adverts/#{made.to_param}/edit"
