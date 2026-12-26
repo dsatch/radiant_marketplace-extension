@@ -20,10 +20,18 @@ module RadiantMarketplace
       "marketplace.join_path" => {}
     }.freeze
 
+    # The membership manager's link to the company listing, which it leaves
+    # for this page to show (Dean, 26 December 2026).
+    LISTING_LINK = "membership.marketplace_listing_path"
+
     module_function
 
     # Only a site with the membership manager has subscriptions.
-    def shown = DEFINITIONS.keys.reject { _1 == "marketplace.current_subscription?" && !subscriptions? }
+    def shown
+      return DEFINITIONS.keys + [LISTING_LINK] if subscriptions?
+
+      DEFINITIONS.keys - ["marketplace.current_subscription?"]
+    end
     def subscriptions? = !!defined?(::RadiantMembershipManager::Subscription)
 
     def register(definitions = ::Radiant::Config.definitions)

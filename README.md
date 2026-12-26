@@ -44,6 +44,7 @@ They're in the reader's settings, under "Marketplace".
 | `marketplace.browse_menu?` | show the browse menu above the adverts. On to begin with |
 | `marketplace.members_path` | where members go after saving their company listing. Blank is their adverts page |
 | `marketplace.join_path` | the page about joining, linked above the adverts for visitors. Blank leaves the link out |
+| `membership.marketplace_listing_path` | the membership manager's own setting, shown here with it installed: the company listing page, linked after a marketplace member pays for their subscription online. Blank leaves the link out |
 
 ### Lists
 

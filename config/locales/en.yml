@@ -2,13 +2,22 @@ en:
   marketplace: Marketplace
   config:
     marketplace:
-      member_group_ids: "marketplace member groups (group ids, separated by commas)"
+      member_group_ids: "marketplace member groups"
       current_subscription?: "show only members with a current subscription"
       layout: "marketplace layout"
       browse_menu?: "show the browse menu above the adverts"
-      members_path: "members' page address, such as /members/membership"
-      join_path: "page about joining, such as /membership"
+      members_path: "page for marketplace members"
+      join_path: "page about joining the marketplace"
   marketplace_extension:
+    # Under each setting on the settings page.
+    settings:
+      member_group_ids: "The reader groups whose members can place adverts, as group ids separated by commas"
+      current_subscription?: "Adverts and listings are shown only while the member's subscription is current"
+      layout: "Blank uses the layout for reader forms"
+      browse_menu?: "Lists of regions, species, products and services above the adverts"
+      members_path: "Where members go after saving their company listing, also linked from their advert pages and the browse menu, such as /members/membership. Blank: their own adverts, and no links"
+      join_path: "What \"To join, click here\" in the browse menu links to, such as /membership. Blank: no link"
+      marketplace_listing_path: "The company listing page, such as /adverts/edit_company_listing. Marketplace members are offered a link to it as a last step after paying for their subscription online. Blank: no link"
     marketplace: Marketplace
     advert: Advert
     adverts: Adverts

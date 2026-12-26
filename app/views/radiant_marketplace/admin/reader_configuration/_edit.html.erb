@@ -2,7 +2,7 @@
   <fieldset>
     <h3><%= t('marketplace_extension.marketplace') %></h3>
     <% RadiantMarketplace::Settings.shown.each do |key| %>
-      <p><%= edit_config key %></p>
+      <p><%= edit_config key %><span class="desc"><%= t("marketplace_extension.settings.#{key.split(".").last}") %></span></p>
     <% end %>
   </fieldset>
 <% end %>

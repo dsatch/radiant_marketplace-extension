@@ -101,6 +101,16 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_equal ["Design"], Advert.company_listings.first.services
   end
 
+  test "each setting has a note, and the membership manager's link to the listing is with them" do
+    settings = RadiantMarketplace::Settings
+    was = settings.method(:subscriptions?).unbind
+    settings.define_singleton_method(:subscriptions?) { true }
+    assert_equal settings::DEFINITIONS.keys + ["membership.marketplace_listing_path"], settings.shown
+    settings.shown.each { |key| assert I18n.exists?("marketplace_extension.settings.#{key.split(".").last}"), key }
+  ensure
+    settings.define_singleton_method(:subscriptions?, was.bind(settings))
+  end
+
   test "the settings are on the reader's settings page" do
     sign_in_user @admin
     get "/admin/reader_settings"
