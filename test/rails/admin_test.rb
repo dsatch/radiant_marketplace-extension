@@ -108,6 +108,10 @@ class AdminTest < ActionDispatch::IntegrationTest
     get "/admin/reader_settings/edit"
     RadiantMarketplace::Settings.shown.each { |key| assert_select "[name='config[#{key}]']", { minimum: 1 }, key }
     refute_includes RadiantMarketplace::Settings.shown, "marketplace.current_subscription?"
+    # Its Edit opens only this section (Dean, 26 Dec 2026).
+    get "/admin/reader_settings/edit", params: { section: "marketplace" }
+    assert_select "form.reader_settings fieldset", 1
+    assert_select "form.reader_settings fieldset [name^='config[marketplace.']"
     put "/admin/reader_settings", params: { config: { "marketplace.member_group_ids" => "3, 4" } }
     assert_equal "3, 4", Radiant::Config["marketplace.member_group_ids"]
     put "/admin/reader_settings", params: { config: { "marketplace.member_group_ids" => "growers" } }
