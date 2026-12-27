@@ -5,7 +5,7 @@ class MovingTest < ActiveSupport::TestCase
 
   test "an old site's table is kept, with its adverts, and two choices renamed" do
     connection = ActiveRecord::Base.connection
-    load RadiantMarketplace::Engine.root.join("db/migrate/20261223000001_create_marketplace.rb")
+    load RadiantMarketplace::Engine.root.join("db/migrate/20261223000002_create_marketplace.rb")
     ann = reader
     connection.drop_table :adverts
     connection.drop_table :marketplace_lists
