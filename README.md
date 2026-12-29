@@ -73,7 +73,7 @@ Administrators change the seven lists' headings and items at Marketplace, Lists:
 
 ## Tests
 
-`bundle install` and `bundle exec rake`. They run Radiant from its gem on an empty database in a temporary folder. The Rails 2.3 code is in `legacy/`, and some tests run it beside the new code: the searches and rules are compared with the old ones, and the old pages are drawn for the same adverts to check that the new ones show everything they did.
+`bundle install` and `bundle exec rake`. They run Radiant from its gem on an empty database. They use a temporary SQLite database. To run them on MySQL, make an empty database for each of `rake test` and `rake test:migration` and name it in `TEST_DATABASE_URL`, such as `trilogy://root@127.0.0.1/marketplace_test`. The Rails 2.3 code is in `legacy/`, and some tests run it beside the new code: the searches and rules are compared with the old ones, and the old pages are drawn for the same adverts to check that the new ones show everything they did.
 
 ## License
 
