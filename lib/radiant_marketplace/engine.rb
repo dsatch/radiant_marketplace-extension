@@ -1,4 +1,5 @@
 require "radiant/extension"
+require "radiant_marketplace/editor_forms"
 
 module RadiantMarketplace
   # The marketplace as a Radiant extension (Rails engine): members' adverts
@@ -39,6 +40,7 @@ module RadiantMarketplace
       RadiantReader::Reader.include(ReaderAdverts) unless RadiantReader::Reader < ReaderAdverts
       Settings.register
       Engine.add_settings
+      EditorForms.add
     end
 
     def self.add_settings(admin = ::Radiant::AdminUI.instance)

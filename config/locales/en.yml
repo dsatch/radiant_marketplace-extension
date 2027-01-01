@@ -99,3 +99,22 @@ en:
       due: "Your listing titled '%{title}' is due to expire on %{date}."
       extend_html: "To extend the expiry date by one month, visit %{link} and click Extend."
       thanks: Thank you.
+  # The page editor's form, in "Add from the site" (EditorForms).
+  site_forms:
+    marketplace:
+      name: "Marketplace"
+      about: "Members' adverts and company listings"
+      said: "%{what}"
+      fields:
+        what:
+          label: "Show"
+          options:
+            adverts: "All the adverts, with a search"
+            mine: "The signed-in member's own adverts"
+            new: "The form for a new advert"
+            company: "The form for a company listing"
+          said:
+            adverts: "all the adverts, with a search"
+            mine: "the signed-in member's own adverts"
+            new: "the form for a new advert"
+            company: "the form for a company listing"

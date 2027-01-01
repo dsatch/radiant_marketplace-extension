@@ -19,6 +19,8 @@ A Radiant CMS extension that adds a members' marketplace to a site with the Read
 
 Pages show the marketplace with these tags: `<r:adverts/>`, `<r:my_adverts/>`, `<r:new_advert/>` and `<r:edit_company_listing/>`.
 
+With the [CKEditor extension](https://github.com/dsatch/radiant-ck_editor_filter-extension), the page editor's **Add from the site** menu has a **Marketplace** form, which writes these tags for you.
+
 The Rails 2.3 version also defined `<r:hello_or_login/>`, `<r:hello_or_blank/>` and `<r:register/>`. They link to the membership manager's pages, so they are in [the membership manager](https://github.com/dsatch/Radiant-membership-manager-extension) now, under the same names.
 
 See the original extension's [wiki](https://github.com/nzffa/radiant-nzffa_marketplace-extension/wiki) for more on the Rails 2.3 version.
